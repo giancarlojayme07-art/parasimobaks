@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Secret 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div class="center" id="loginPage">
+        <div class="login-box">
+            <h2>🔐 Magic word</h2>
+            <p>Only you know this, mwamwa ka sakin 💖</p>
+            <input type="password" id="codeInput" placeholder="Enter the magic word baks">
+            <button onclick="checkCode()">Unlock</button>
+            <p id="error"></p>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content" id="mainContent">
+        <h1>💖 Welcome Baks 💖</h1>
+        <p class="hint"> A special place for you </p>
+
+        <!-- NAVIGATION TABS -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showSection('song')">🎵 Song</button>
+            <button class="tab-button" onclick="showSection('memories')">📸 Memories</button>
+            <button class="tab-button" onclick="showSection('message')">💌 Message</button>
+        </div>
+
+        <!-- SONG SECTION -->
+        <div class="section song-section" id="songSection">
+            <h3>🎵 Song that comes to my mind when I see you and remember you</h3>
+            <div class="audio-container">
+                <audio controls id="songAudio" class="pulse-audio">
+                    <source src="c:\Users\DELLpc\Downloads\figvres - Yakap (Official Lyric Video).mp3"
+                        type="audio/mpeg">
+                </audio>
+                <div class="music-waves" id="waves">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEMORIES SECTION -->
+        <div class="section memories" id="memoriesSection" style="display: none;">
+            <h2>📸 Our Memories</h2>
+            <br>
+            <div class="gallery">
+                <img src="c:\Users\DELLpc\Downloads\ed05e6bd-1912-469a-a2b2-c074de7377c4.jpg"
+                    onclick="openModal(this.src)" alt="Memory 1">
+                <img src="c:\Users\DELLpc\Downloads\51ccdf04-b4ff-4678-8d01-f95f8c42fc2c.jpg"
+                    onclick="openModal(this.src)" alt="Memory 2">
+                <img src="c:\Users\DELLpc\Downloads\a68cbcf6-186b-4e2f-b7d2-24104bcb4903.jpg"
+                    onclick="openModal(this.src)" alt="Memory 3">
+            </div>
+        </div>
+
+        <!-- Modal for viewing images -->
+        <div id="imageModal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px);">
+            <img id="modalImage"
+                style="max-width: 90%; max-height: 90%; cursor: pointer; border-radius: 10px; box-shadow: 0 0 20px rgba(255,255,255,0.5);"
+                onclick="closeModal()">
+            <button onclick="closeModal()"
+                style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: white; border: none; padding: 10px; border-radius: 50%; cursor: pointer; font-size: 18px;">✕</button>
+        </div>
+
+        <!-- MESSAGE SECTION -->
+        <div class="section message-section" id="messageSection" style="display: none;">
+            <h3>💌 Message for You</h3>
+            <p class="typewriter">
+                Every moment with you is special.<br>
+                This page exists because you exist.<br>
+                You will always be my favorite person.
+            </p>
+            <div class="confetti-container" id="confetti"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
